@@ -1,4 +1,4 @@
-import { handle } from '@hono/node-server/vercel'
+import { getRequestListener } from '@hono/node-server'
 import { name } from '../package.json'
 import app from './app'
 import logger from './middlewares/logger'
@@ -12,4 +12,5 @@ export const config = {
 
 logger.info(`${name} 云函数启动成功`)
 
-export default handle(app)
+// @hono/node-server v2 已移除 ./vercel 子路径，官方实现等价于 getRequestListener(app.fetch)
+export default getRequestListener(app.fetch)
