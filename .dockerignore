@@ -28,3 +28,11 @@ app.json
 .git
 # src
 logs
+# 本地环境变量不能进镜像，容器请通过 -e / compose 注入
+.env
+.env.*
+# 构建产物与测试文件
+dist
+test
+.vercel
+.wrangler

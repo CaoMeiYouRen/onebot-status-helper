@@ -7,7 +7,7 @@
   <a href="https://github.com/CaoMeiYouRen/onebot-status-helper/actions?query=workflow%3ARelease" target="_blank">
     <img alt="GitHub Workflow Status" src="https://img.shields.io/github/actions/workflow/status/CaoMeiYouRen/onebot-status-helper/release.yml?branch=master">
   </a>
-  <img src="https://img.shields.io/badge/node-%3E%3D20-blue.svg" />
+  <img src="https://img.shields.io/badge/node-%3E%3D24.22.1-blue.svg" />
   <a href="https://github.com/CaoMeiYouRen/onebot-status-helper#readme" target="_blank">
     <img alt="Documentation" src="https://img.shields.io/badge/documentation-yes-brightgreen.svg" />
   </a>
@@ -30,7 +30,7 @@
 ## 📦 依赖要求
 
 
-- node >=20
+- node >=24.22.1
 
 ## 🚀 安装
 

@@ -27,7 +27,7 @@ app.use((c, next) => {
     return timeout(TIMEOUT)(c, next)
 })
 app.use((c, next) => {
-    const MAX_BODY_SIZE = parseInt(env(c).MAX_BODY_SIZE) || 100 * 1024 * 1024 // 默认 100MB
+    const MAX_BODY_SIZE = parseInt(env(c).MAX_BODY_SIZE) || 1024 * 1024 // 默认 1MB
     return bodyLimit({ maxSize: MAX_BODY_SIZE })(c, next)
 })
 
@@ -54,12 +54,6 @@ if (__DEV__) {
     showRoutes(app, {
         verbose: true,
     })
-}
-
-if (process.env.BENCHMARKS_TEST === 'true') { // 如果是性能测试，等待 30 秒后退出
-    setTimeout(() => {
-        process.exit(0)
-    }, 20000)
 }
 
 export default app

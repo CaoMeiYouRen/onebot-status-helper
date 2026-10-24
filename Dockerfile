@@ -47,7 +47,11 @@ ENV NODE_ENV=production
 
 WORKDIR /app
 
-COPY --from=docker-minifier /app /app
+# 只复制运行时必需的文件：不把源码、测试、构建配置和本地 .env 带进生产镜像
+COPY --from=docker-minifier /app/package.json ./package.json
+COPY --from=docker-minifier /app/dist ./dist
+COPY --from=docker-minifier /app/public ./public
+COPY --from=docker-minifier /app/node_modules ./node_modules
 
 EXPOSE 3000
 

@@ -1,11 +1,11 @@
-version: "3"
-
 services:
   server:
     # build: .
     container_name: 'onebot-status-helper'
     image: ${DOCKER_IMAGE:-caomeiyouren/onebot-status-helper}
     restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
     ports:
       - "3000:3000"
     environment:
@@ -13,5 +13,19 @@ services:
       PORT: 3000
       TZ: "Asia/Shanghai"
       LOGFILES: 'true'
+      # 该接口只需要 baseUrl/token 两个短字符串，限制请求体避免大 body 撑爆内存
+      MAX_BODY_SIZE: 65536
+    mem_limit: 512m
     volumes:
       - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: [ "CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then((res) => process.exit(res.ok ? 0 : 1)).catch(() => process.exit(1))" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
