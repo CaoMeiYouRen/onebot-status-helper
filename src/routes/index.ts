@@ -3,6 +3,7 @@ import { env } from 'hono/adapter'
 import { Bindings } from '../types'
 import logger from '@/middlewares/logger'
 import { parseTarget, requestUpstream, UpstreamError } from '@/utils/upstream'
+import { parseBoolean, parseList, parseNonNegativeInt, parsePositiveInt } from '@/utils/parse'
 
 const app = new Hono<{ Bindings: Bindings }>()
 
@@ -14,27 +15,6 @@ type RequestData = {
 const DEFAULT_TIMEOUT = 60000
 const DEFAULT_MAX_BYTES = 1024 * 1024
 const DEFAULT_MAX_REDIRECTS = 3
-
-function parseBoolean(value?: string): boolean {
-    return ['true', '1', 'yes', 'on'].includes(String(value).toLowerCase())
-}
-
-function parsePositiveInt(value: string | undefined, fallback: number): number {
-    const num = parseInt(value || '', 10)
-    return Number.isFinite(num) && num > 0 ? num : fallback
-}
-
-function parseNonNegativeInt(value: string | undefined, fallback: number): number {
-    const num = parseInt(value || '', 10)
-    return Number.isFinite(num) && num >= 0 ? num : fallback
-}
-
-function parseList(value?: string): string[] {
-    return String(value || '')
-        .split(',')
-        .map((item) => item.trim())
-        .filter(Boolean)
-}
 
 function safeEqual(a: string, b: string): boolean {
     const encoder = new TextEncoder()
@@ -93,11 +73,12 @@ app.on(['GET', 'POST'], '/status_forward', async (c) => {
             maxBytes: parsePositiveInt(config.MAX_UPSTREAM_BYTES, DEFAULT_MAX_BYTES),
             maxRedirects: parseNonNegativeInt(config.MAX_REDIRECTS, DEFAULT_MAX_REDIRECTS),
             allowedHosts: parseList(config.ALLOWED_HOSTS),
-            blockPrivateNetwork: parseBoolean(config.BLOCK_PRIVATE_NETWORK),
+            // 默认阻断回环/私网/链路本地地址，只有显式配置 false 才允许访问局域网 Bot
+            blockPrivateNetwork: parseBoolean(config.BLOCK_PRIVATE_NETWORK, true),
         })
 
         if (upstream.ok) {
-            let respData: { status?: string, retcode?: number, message?: string, data?: { online?: boolean } } | null
+            let respData: { status?: string, retcode?: number, data?: { online?: boolean } } | null
             try {
                 respData = JSON.parse(upstream.text)
             } catch {
@@ -107,17 +88,25 @@ app.on(['GET', 'POST'], '/status_forward', async (c) => {
                 return c.json({ action: 'error', message: 'Upstream returned invalid JSON' }, 400)
             }
             if (respData.status === 'ok' && respData.retcode === 0) {
-                if (respData.data && respData.data.online) {
-                    logger.info('Forwarded status: online')
-                    return c.json({ action: 'success', message: 'Forwarded status: online', raw: respData }, 200)
-                }
-                logger.info('Forwarded status: offline')
-                return c.json({ action: 'success', message: 'Forwarded status: offline', raw: respData }, 400)
+                const online = Boolean(respData.data?.online)
+                logger.info(`Forwarded status: ${online ? 'online' : 'offline'}`)
+                return c.json({
+                    action: 'success',
+                    message: `Forwarded status: ${online ? 'online' : 'offline'}`,
+                    online,
+                }, online ? 200 : 400)
             }
-            return c.json({ action: 'error', message: `Upstream error: ${respData.message || 'Unknown error'}` }, 400)
+            // 不回显上游 message，避免泄露内网服务信息
+            logger.warn(`Upstream returned error, retcode: ${respData.retcode ?? 'unknown'}`)
+            return c.json({
+                action: 'error',
+                message: 'Upstream returned an error',
+                retcode: typeof respData.retcode === 'number' ? respData.retcode : undefined,
+            }, 400)
         }
-        logger.error(`Upstream request failed with status ${upstream.status}: ${upstream.text}`)
-        return c.json({ action: 'error', message: `Failed with status ${upstream.status}: ${upstream.text}` }, 400)
+        // 只记录状态码，响应体可能包含内网信息，不写日志也不回传
+        logger.error(`Upstream request failed with status ${upstream.status}`)
+        return c.json({ action: 'error', message: 'Upstream request failed', status: upstream.status }, 400)
 
     } catch (error) {
         if (error instanceof UpstreamError) {
