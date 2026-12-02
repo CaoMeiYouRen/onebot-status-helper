@@ -11,4 +11,7 @@ export type Bindings = {
     BLOCK_PRIVATE_NETWORK: string
     MAX_UPSTREAM_BYTES: string
     MAX_REDIRECTS: string
+    RATE_LIMIT_MAX: string
+    RATE_LIMIT_WINDOW: string
+    MAX_CONCURRENCY: string
 }
