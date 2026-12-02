@@ -7,7 +7,7 @@ FROM public.ecr.aws/docker/library/node:${NODE_VERSION}-alpine AS nodejs
 # RUN npm config set registry https://registry.npmmirror.com && \
 #     pnpm config set registry https://registry.npmmirror.com &&
 
-RUN npm install -g pnpm@11
+RUN npm install -g pnpm@11.28.5
 
 # 阶段一：构建阶段
 FROM nodejs AS builder
@@ -27,7 +27,7 @@ FROM nodejs AS docker-minifier
 
 WORKDIR /app
 
-RUN pnpm add @vercel/nft@0.24.4 fs-extra@11.2.0 --save-prod
+RUN pnpm add @vercel/nft@1.11.16 fs-extra@11.4.1 --save-prod
 
 COPY --from=builder /app /app
 
@@ -48,10 +48,14 @@ ENV NODE_ENV=production
 WORKDIR /app
 
 # 只复制运行时必需的文件：不把源码、测试、构建配置和本地 .env 带进生产镜像
-COPY --from=docker-minifier /app/package.json ./package.json
-COPY --from=docker-minifier /app/dist ./dist
-COPY --from=docker-minifier /app/public ./public
-COPY --from=docker-minifier /app/node_modules ./node_modules
+COPY --from=docker-minifier --chown=node:node /app/package.json ./package.json
+COPY --from=docker-minifier --chown=node:node /app/dist ./dist
+COPY --from=docker-minifier --chown=node:node /app/public ./public
+COPY --from=docker-minifier --chown=node:node /app/node_modules ./node_modules
+
+# 以非 root 用户运行；/app/logs 仅在 LOGFILES=true 时使用
+RUN mkdir -p /app/logs && chown -R node:node /app
+USER node
 
 EXPOSE 3000
 

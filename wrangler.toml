@@ -9,8 +9,14 @@ assets = { directory = "public" }
 [vars]
 # 超时时间(ms)
 TIMEOUT = 60000
-# 最大请求体大小(字节)，默认 100MB
-MAX_BODY_SIZE = 104857600
+# 最大请求体大小(字节)，默认 1MB；该接口只需要短字符串，限制为 64KB
+MAX_BODY_SIZE = 65536
+# 默认阻断回环/私网/链路本地目标
+BLOCK_PRIVATE_NETWORK = true
+# 限流与并发上限
+RATE_LIMIT_MAX = 120
+RATE_LIMIT_WINDOW = 60000
+MAX_CONCURRENCY = 64
 
 [env.dev]
 # Development 环境配置

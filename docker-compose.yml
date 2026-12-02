@@ -12,12 +12,22 @@ services:
       NODE_ENV: production
       PORT: 3000
       TZ: "Asia/Shanghai"
-      LOGFILES: 'true'
+      # 默认阻断回环/私网/链路本地目标；需要访问局域网 Bot 时才改为 'false'
+      BLOCK_PRIVATE_NETWORK: 'true'
+      # 公网部署建议至少配置一项：
+      # AUTH_TOKEN: ${AUTH_TOKEN}
+      # ALLOWED_HOSTS: ${ALLOWED_HOSTS}
+      RATE_LIMIT_MAX: '120'
+      RATE_LIMIT_WINDOW: '60000'
+      MAX_CONCURRENCY: '64'
       # 该接口只需要 baseUrl/token 两个短字符串，限制请求体避免大 body 撑爆内存
-      MAX_BODY_SIZE: 65536
+      MAX_BODY_SIZE: '65536'
     mem_limit: 512m
-    volumes:
-      - ./logs:/app/logs
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # 日志交给 Docker 的 json-file 驱动轮转；需要文件日志时再设置 LOGFILES=true 并挂载可写目录
     logging:
       driver: json-file
       options:
