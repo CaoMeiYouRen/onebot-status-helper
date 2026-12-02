@@ -2,7 +2,7 @@ import type { Server } from 'node:http'
 import { serve } from '@hono/node-server'
 import { serveStatic } from '@hono/node-server/serve-static'
 import { name } from '../package.json'
-import { PORT } from './env'
+import { PORT, securityWarnings } from './env'
 import app from './app'
 import logger from './middlewares/logger'
 
@@ -45,6 +45,9 @@ const server = serve({
 }, () => {
     // 只有 listen 成功后再打印，避免端口被占用时误报“启动成功”
     logger.info(`${name} 启动成功，访问地址：http://localhost:${PORT}`)
+    for (const warning of securityWarnings()) {
+        logger.warn(warning)
+    }
 })
 
 server.on('error', (error) => exitWithFatal('server error', error))

@@ -2,6 +2,7 @@ import { getRequestListener } from '@hono/node-server'
 import { name } from '../package.json'
 import app from './app'
 import logger from './middlewares/logger'
+import { securityWarnings } from './env'
 export const runtime = 'nodejs'
 
 export const config = {
@@ -11,6 +12,9 @@ export const config = {
 }
 
 logger.info(`${name} 云函数启动成功`)
+for (const warning of securityWarnings()) {
+    logger.warn(warning)
+}
 
 // @hono/node-server v2 已移除 ./vercel 子路径，官方实现等价于 getRequestListener(app.fetch)
 export default getRequestListener(app.fetch)

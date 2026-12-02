@@ -1,5 +1,5 @@
 import path from 'path'
-import { logger as honoLogger } from 'hono/logger'
+import type { MiddlewareHandler } from 'hono'
 import { IS_CLOUDFLARE_WORKERS, LOG_LEVEL, LOGFILES } from '@/env'
 
 type LogMethod = (...args: unknown[]) => void
@@ -115,6 +115,14 @@ try {
     logger = fallbackLogger
 }
 
-const loggerMiddleware = honoLogger(logger.info)
+const loggerMiddleware: MiddlewareHandler = async (c, next) => {
+    const method = c.req.method
+    // 只记录 path：query 里可能带有 OneBot token 与内网 baseUrl，不能进日志
+    const requestPath = c.req.path
+    logger.info(`<-- ${method} ${requestPath}`)
+    const started = Date.now()
+    await next()
+    logger.info(`--> ${method} ${requestPath} ${c.res.status} ${Date.now() - started}ms`)
+}
 export { loggerMiddleware }
 export default logger
