@@ -2,8 +2,14 @@
 node_modules
 
 # local env files
+.env
 .env.local
 .env.*.local
+.env.*
+!.env.example
+
+# logs
+logs
 
 # Log files
 npm-debug.log*
