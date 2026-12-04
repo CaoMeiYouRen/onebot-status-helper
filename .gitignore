@@ -46,3 +46,5 @@ temp
 .vercel
 .wrangler
 .dev.vars
+# dependfix
+dependfix-reports/
