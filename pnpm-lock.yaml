@@ -27,6 +27,7 @@ overrides:
   sharp: ^0.35.0
   srvx: ^0.11.13
   '@tootallnate/once': ^2.0.1
+  smol-toml: ^1.9.0
 
 importers:
 
@@ -4718,8 +4719,8 @@ packages:
     resolution: {integrity: sha512-kUMbT1oBJCpgrnKoSr0o6wPtvRWT9W9UKvGLwfJYO2WuahZRHOpEyL1ckyMGgMWh0UdpmaoFqKKD29WTomNEGA==}
     engines: {node: '>=8'}
 
-  smol-toml@1.5.2:
-    resolution: {integrity: sha512-QlaZEqcAH3/RtNyet1IPIYPsEWAaYyXXv1Krsi+1L/QHppjX4Ifm8MQsBISz9vE8cHicIq3clogsheili5vhaQ==}
+  smol-toml@1.9.1:
+    resolution: {integrity: sha512-j7WyPdf0CJoutMzMoPLF/bVXHtKZIT9Rb4eGeEbWw8X2t5oirjPgpL+OpaENZrILYaXqYwnVH+qgUwVbl+pUJQ==}
     engines: {node: '>= 18'}
 
   source-map-js@1.2.4:
@@ -7081,7 +7082,7 @@ snapshots:
       jsonc-parser: 3.3.1
       luxon: 3.7.2
       sandbox: 5.0.0(supports-color@10.2.2)
-      smol-toml: 1.5.2
+      smol-toml: 1.9.1
       undici: 6.29.1
       uuid: 11.1.1
       zod: 4.6.7
@@ -7101,7 +7102,7 @@ snapshots:
   '@vercel/container@29.0.0(@vercel/build-utils@15.7.0)':
     dependencies:
       '@vercel/build-utils': 15.7.0
-      smol-toml: 1.5.2
+      smol-toml: 1.9.1
       tar: 7.5.24
     optional: true
 
@@ -7391,7 +7392,7 @@ snapshots:
       fs-extra: 11.1.1
       js-yaml: 4.3.2
       minimatch: 10.2.6
-      smol-toml: 1.5.2
+      smol-toml: 1.9.1
       zod: 4.6.7
     optional: true
 
@@ -7443,7 +7444,7 @@ snapshots:
       '@vercel/build-utils': 15.7.0
       execa: 5.1.1
       get-port: 5.1.1
-      smol-toml: 1.5.2
+      smol-toml: 1.9.1
     optional: true
 
   '@vercel/sandbox@5.0.0':
@@ -10456,7 +10457,7 @@ snapshots:
     dependencies:
       unicode-emoji-modifier-base: 1.0.0
 
-  smol-toml@1.5.2:
+  smol-toml@1.9.1:
     optional: true
 
   source-map-js@1.2.4: {}
