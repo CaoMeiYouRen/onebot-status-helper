@@ -24,6 +24,7 @@ overrides:
   sharp: ^0.35.0
   srvx: ^0.11.13
   "@tootallnate/once": ^2.0.1
+  smol-toml: ^1.9.0
 
 allowBuilds:
   esbuild: true
