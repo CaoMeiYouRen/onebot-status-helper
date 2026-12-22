@@ -42,6 +42,7 @@ sessions
 #public
 dist
 temp
+coverage
 
 .vercel
 .wrangler
