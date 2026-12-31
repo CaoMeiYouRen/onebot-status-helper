@@ -41,10 +41,10 @@ importers:
     dependencies:
       '@hono/bun':
         specifier: ^1.0.3
-        version: 1.0.3(hono@5.0.5)
+        version: 1.0.3(hono@5.0.6)
       '@hono/node-server':
         specifier: ^2.2.0
-        version: 2.2.0(hono@5.0.5)
+        version: 2.2.0(hono@5.0.6)
       await-to-js:
         specifier: ^3.0.0
         version: 3.0.0
@@ -61,8 +61,8 @@ importers:
         specifier: ^11.4.1
         version: 11.4.1
       hono:
-        specifier: ^5.0.5
-        version: 5.0.5
+        specifier: ^5.0.6
+        version: 5.0.6
       isomorphic-unfetch:
         specifier: ^4.0.2
         version: 4.0.2
@@ -3420,8 +3420,8 @@ packages:
     resolution: {integrity: sha512-eSmmWE5bZTK2Nou4g0AI3zZ9rswp7GRKoKXS1BLUkvPviOqs4YTN1djQIqrXy9k5gEtdLPy86JjRwsNM9tnDcA==}
     engines: {node: '>=0.10.0'}
 
-  hono@5.0.5:
-    resolution: {integrity: sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw==}
+  hono@5.0.6:
+    resolution: {integrity: sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ==}
     engines: {node: '>=22.12.0'}
 
   hook-std@4.0.0:
@@ -5625,7 +5625,7 @@ snapshots:
       dotenv: 16.3.1
       undici: 6.29.1
     optionalDependencies:
-      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.25.12)(jiti@2.6.1)(tsx@4.23.15)(yaml@2.9.1))
+      vitest: 5.1.2(@edge-runtime/vm@3.2.0)(@types/node@26.6.11)(@vitest/coverage-v8@5.1.2)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.25.12)(jiti@2.6.1)(tsx@4.23.16)(yaml@2.9.1))
 
   '@colors/colors@1.5.0':
     optional: true
@@ -5995,13 +5995,13 @@ snapshots:
       '@eslint/core': 1.2.1
       levn: 0.4.1
 
-  '@hono/bun@1.0.3(hono@5.0.5)':
+  '@hono/bun@1.0.3(hono@5.0.6)':
     dependencies:
-      hono: 5.0.5
+      hono: 5.0.6
 
-  '@hono/node-server@2.2.0(hono@5.0.5)':
+  '@hono/node-server@2.2.0(hono@5.0.6)':
     dependencies:
-      hono: 5.0.5
+      hono: 5.0.6
 
   '@humanfs/core@0.19.2':
     dependencies:
@@ -9055,7 +9055,7 @@ snapshots:
     dependencies:
       parse-passwd: 1.0.0
 
-  hono@5.0.5: {}
+  hono@5.0.6: {}
 
   hook-std@4.0.0: {}
 
